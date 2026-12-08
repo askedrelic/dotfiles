@@ -25,9 +25,6 @@ brew upgrade
 # echo "› $ZSH/script/install"
 # $ZSH/script/install
 
-echo "› pipx upgrade"
-pipx upgrade-all
-
 # make sure dot symlinks correct`
 # echo "› dot status/upgrade"
 # $HOME/.dotfiles/bin/dot status
@@ -56,8 +53,8 @@ defaults write com.apple.controlcenter EnableSystemBanners -bool false
 killall Dock
 
 # install non-default things
-git clone https://github.com/DevOpsHiveHQ/kubech ~/.kubech 2&>1 || true
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm/ 2&>1 || true
+git clone https://github.com/DevOpsHiveHQ/kubech ~/.kubech >/dev/null 2>&1 || true
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm/ >/dev/null 2>&1 || true
 
 #echo "› link golinks to dropbox"
 # golinks is now gomarks, all in workflow folder

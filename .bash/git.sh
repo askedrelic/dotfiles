@@ -8,13 +8,15 @@ alias gd='git diff'
 # Race-free `git pull`: background auto-fetches (git-auto-fetch plugin, VS Code
 # autofetch) rewrite .git/FETCH_HEAD mid-pull, causing "Cannot rebase onto
 # multiple branches". fetch + rebase uses the remote-tracking ref instead of
-# FETCH_HEAD, so concurrent fetches can't break it. Assumes pull.rebase=true.
+# FETCH_HEAD. The fetch is retried once because a concurrent fetch can win the
+# remote-tracking ref update ("cannot lock ref ... expected"). Assumes
+# pull.rebase=true.
 unalias gp 2>/dev/null
 function gp {
   if (( $# )); then
     git pull "$@"
   else
-    git fetch && git rebase
+    git fetch || git fetch && git rebase
   fi
 }
 alias gr='git remote -v'

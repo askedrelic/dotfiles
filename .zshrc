@@ -199,3 +199,6 @@ zstyle ':completion:*' completer _complete _files
 # LAST compinit (.bash_local runs compinit again, recreating the stub).
 unfunction _tig 2>/dev/null
 compdef _git tig
+
+# Claude Code writes bash; ksh_arrays stops `$B:r`-style modifiers and 1-indexed arrays, sh_word_split splits unquoted vars.
+[[ -n $CLAUDECODE ]] && setopt ksh_arrays sh_word_split
